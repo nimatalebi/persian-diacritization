@@ -1,0 +1,35 @@
+{"group":"homograph","text":"گل را بو کرد","gold":"گُل را بو کَرد"}
+{"group":"homograph","text":"پا در گل فرو رفت","gold":"پا دَر گِل فُرو رَفْت"}
+{"group":"homograph","text":"کرم خاکی","gold":"کِرْمِ خاکی"}
+{"group":"homograph","text":"کرم پوست","gold":"کِرِمِ پوست"}
+{"group":"homograph","text":"شکر خدا","gold":"شُکْرِ خُدا"}
+{"group":"homograph","text":"شکر و چای","gold":"شِکَر و چای"}
+{"group":"homograph","text":"مردم آمدند","gold":"مَرْدُم آمَدَنْد"}
+{"group":"homograph","text":"از خنده مردم","gold":"اَز خَنْدِه مُرْدَم"}
+{"group":"homograph","text":"علم و دانش","gold":"عِلْم و دانِش"}
+{"group":"homograph","text":"علم را برافراشت","gold":"عَلَم را بَرافْراشْت"}
+{"group":"homograph","text":"مهر و امضا","gold":"مُهْر و اِمْضا"}
+{"group":"homograph","text":"مهر و محبت","gold":"مِهْر و مَحَبَّت"}
+{"group":"homograph","text":"ده نفر","gold":"دَه نَفَر"}
+{"group":"homograph","text":"کدخدای ده","gold":"کَدْخُدایِ دِه"}
+{"group":"ezafe","text":"قیمت محصولات","gold":"قِیمَتِ مَحْصُولات"}
+{"group":"ezafe","text":"گل زیبا","gold":"گُلِ زیبا"}
+{"group":"ezafe","text":"کتاب خوب من","gold":"کِتابِ خُوبِ مَن"}
+{"group":"ezafe","text":"در خانه را ببند","gold":"دَرِ خانِه را بِبَنْد"}
+{"group":"ezafe","text":"راه من","gold":"راهِ مَن"}
+{"group":"ezafe","text":"صدای من","gold":"صِدایِ مَن"}
+{"group":"formal","text":"در خانه بمان","gold":"دَر خانِه بِمان"}
+{"group":"formal","text":"می‌روم","gold":"می‌رَوَم"}
+{"group":"formal","text":"نمی‌روم","gold":"نِمی‌رَوَم"}
+{"group":"formal","text":"کتاب را بگیر","gold":"کِتاب را بِگیر"}
+{"group":"spoken","text":"بارتون","gold":"بارِتُون"}
+{"group":"spoken","text":"سفارشتون","gold":"سِفارِشِتُون"}
+{"group":"spoken","text":"محصولتون","gold":"مَحْصُولِتُون"}
+{"group":"spoken","text":"بارتون رو تحویل گرفتید؟","gold":"بارِتُون رُو تَحْویل گِرِفْتید؟"}
+{"group":"spoken","text":"صداتون","gold":"صِداتُون"}
+{"group":"spoken","text":"دستتون","gold":"دَسْتِتُون"}
+{"group":"mixed","text":"سلام API","gold":"سَلام API"}
+{"group":"mixed","text":"قیمت محصولات A-12","gold":"قِیمَتِ مَحْصُولات A-12"}
+{"group":"tts","text":"بارتون رو تحویل گرفتید؟ سفارشتون","gold":"بارِتُون رُو تَحْویل گِرِفْتید؟ سِفارِشِتُون"}
+{"group":"poetry","text":"در دل شب","gold":"دَر دِلِ شَب"}
+{"group":"poetry","text":"صدای باد","gold":"صِدایِ باد"}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persian-diacritization"
+version = "1.1.0"
+description = "Offline, conservative Persian pronunciation hints and text preservation checks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "nimatalebi"}]
+
+[project.scripts]
+persian-diacritization = "persian_diacritization.cli:main"
+
+[tool.setuptools]
+packages = ["persian_diacritization"]
+package-dir = {persian_diacritization = "skills/persian-diacritization/scripts"}
+
+[tool.setuptools.package-data]
+persian_diacritization = ["*.json"]

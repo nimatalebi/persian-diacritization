@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تمرین اعراب فارسی</title>
+<style>
+body{background:#f7f4ed;color:#153835;max-width:740px;margin:6vh auto;padding:1rem;font:17px/2 Tahoma,sans-serif}
+h1{font-size:clamp(24px,6vw,42px);line-height:1.6}b{color:#a34824}
+textarea,output{display:block;box-sizing:border-box;width:100%;padding:1rem;border-radius:12px;border:1px solid #9aafa7;background:white;min-height:110px;font:24px/2 Tahoma;white-space:pre-wrap;overflow-wrap:anywhere}
+button{color:white;background:#165952;border:0;border-radius:8px;font:inherit;padding:.2rem 1rem;margin:.5rem 0;cursor:pointer}
+output{background:#e2eee7}small{display:block}
+</style>
+<main>
+<b>اَ / اِ / اُ</b>
+<h1>یک عبارت را با اعراب بخوانید</h1>
+<p>این دمو فقط عبارت‌های نمونه و واژه‌های فرهنگ کوچک پروژه را می‌شناسد. متن در مرورگر شما می‌ماند.</p>
+<label for="source">متن ساده</label>
+<textarea id="source" maxlength="4000">بارتون رو تحویل گرفتید؟</textarea>
+<div id="choices"></div>
+<label for="result">خوانش پیشنهادی</label>
+<output id="result" aria-live="polite"></output>
+<button id="copy" disabled>کپی خوانش</button>
+<small id="status" role="status"></small>
+</main>
+<script src="app.js"></script>
+</html>

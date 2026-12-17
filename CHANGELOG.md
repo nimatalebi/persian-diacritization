@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.1.0
+
+- Added reading profiles, contextual pronunciation dictionaries and a speech review protocol.
+- Added an offline Python API, CLI, experimental file adapters and opt-in number expansion.
+- Added a local browser demo, bilingual documentation and a small regression benchmark.
+
+## 1.0.0
+
+- Initial skill, text preservation checker and marketplace packages.

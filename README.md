@@ -1,5 +1,10 @@
 # Persian Diacritization | اعراب‌گذاری فارسی
 
+[English](README.en.md) · [راهنمای اجرا](skills/persian-diacritization/references/workflow.md) · [تغییرات](CHANGELOG.md) · [مشارکت](CONTRIBUTING.md)
+
+![Tests](https://github.com/nimatalebi/persian-diacritization/actions/workflows/test.yml/badge.svg)
+![MIT](https://img.shields.io/badge/license-MIT-166651)
+
 A Persian vocalization skill for AI coding assistants. It guides a language model through contextual readings, ezafe and spoken Persian. The optional Python checker verifies text preservation offline.
 
 برای گویندگی، تمرین خواندن و آماده‌سازی متن فارسی برای تبدیل به گفتار. مدل با توجه به جمله حرکت‌ها را انتخاب می‌کند. ابزار پایتون فقط تغییرات نویسه‌ها را می‌سنجد.
@@ -9,6 +14,33 @@ A Persian vocalization skill for AI coding assistants. It guides a language mode
 | بارتون رو تحویل گرفتید؟ | بارِتُون رُو تَحْویل گِرِفْتید؟ |
 | در خانه را ببند | دَرِ خانِه را بِبَنْد |
 | در خانه بمان | دَر خانِه بِمان |
+
+## اجرای محلی بدون سرویس خارجی
+
+برای نصب نسخه پایتون از ریشه مخزن در یک محیط مجازی اجرا کنید.
+
+```sh
+python -m pip install .
+persian-diacritization examples/input.txt --mode tts --report
+persian-diacritization examples/input.txt --context shipping --dictionary examples/shipping.json
+```
+
+```python
+from persian_diacritization import diacritize
+
+print(diacritize("بارتون رو تحویل گرفتید؟", mode="tts"))
+```
+
+اسکیل برای مدل زبانی [۱۴ حالت](skills/persian-diacritization/references/profiles.md) تعریف می‌کند. ابزار پایتون فقط عبارت‌های ثبت‌شده، واژه‌های فرهنگ و قرینه‌های نزدیک را می‌سنجد. در حالت minimal فقط قرینه‌ها و فرهنگ کاربر اعمال می‌شوند. سایر حالت‌ها فعلا در پایتون از قواعد مشترک استفاده می‌کنند. این ابزار صدا تولید نمی‌کند.
+
+- گزینه `--report` واژه‌های حل‌نشده فرهنگ چندخوانشی را در جریان خطا می‌نویسد. گزینه `-o` فقط فایل جدید می‌سازد.
+- گزینه `--normalize-numbers` در فایل متنی عددهای مستقل تا ۹ رقم، اعشار و درصد را به حروف تبدیل می‌کند. این گزینه متن را تغییر می‌دهد. برای شماره‌ها و کدهای چندبخشی استفاده نکنید.
+- پردازش فایل آزمایشی است. در JSON رشته‌های مقدار بدون نویسه فرار، در CSV تمام سلول‌های متنی معمولی از جمله سرستون و در DOCX فقط متن هر بخش از بدنه پردازش می‌شود. در زیرنویس از قالب متعارف SRT یا VTT استفاده کنید. در Markdown و HTML و XML و SSML محافظت از کد و برچسب‌ها مبتنی بر الگو است. خروجی فایل پیچیده و شناسه‌ها را بازبینی کنید.
+- برای اجرای [دموی محلی](demo/index.html) از ریشه مخزن `python -m http.server 8000 --bind 127.0.0.1` را اجرا کنید و [صفحه دمو](http://127.0.0.1:8000/demo/) را باز کنید. دمو فقط واژه‌ها و عبارت‌های ثابت را نمایش می‌دهد.
+
+## ارزیابی
+
+با `python benchmark.py` نمونه‌های [مجموعه کوچک آزمون](datasets/smoke.jsonl) را بسنجید. برای سنجش خروجی خودتان در هر سطر فیلد prediction را به یک نسخه از فایل اضافه کنید و مسیر نسخه جدید را به برنامه بدهید. DER سهم حروف با مجموعه حرکت متفاوت و WER سهم واژه‌های فارسی با خوانش متفاوت است. برای هر نمونه یک مرجع داریم. نمونه‌ها با فرهنگ هم‌پوشانی دارند و برای تخمین دقت عمومی کافی نیستند.
 
 ## نصب از مارکت‌پلیس
 
