@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 from .check import check
 from .numbers_fa import expand
+from .context import predict, MARKS
+from .inflections import STEMS, variants
 
 MODES = "auto minimal standard full formal colloquial tts narration advertising poetry educational children audiobook dialogue".split()
 TOKEN = re.compile(r"[\w\u064b-\u065f\u200c]+")
@@ -23,6 +25,8 @@ def load(name):
 
 WORDS, PHRASES = load("words"), load("phrases")
 HOMOGRAPHS = {item["word"]: item["readings"] for item in load("homographs")}
+CONTEXT = load("context") if Path(__file__).with_name("context.json").exists() else {}
+PLURALS = dict(variants())
 
 
 def preferences(paths, context):
@@ -68,11 +72,17 @@ def segment(text, mode, custom, unresolved):
                     break
         if i in replacements:
             continue
-        if word in HOMOGRAPHS:
-            nearby = set(words[max(0, i - 4):i] + words[i + 1:i + 5])
-            candidates = [r["form"] for r in HOMOGRAPHS[word] if nearby.intersection(r["cues"])]
-            if len(candidates) == 1:
-                replacements[i] = candidates[0]
+        stem, suffix = PLURALS.get(word, (word, ""))
+        if stem in HOMOGRAPHS:
+            nearby = {MARKS.sub("", w) for w in words[max(0, i - 4):i] + words[i + 1:i + 5]}
+            candidates = [r["form"] for r in HOMOGRAPHS[stem] if nearby.intersection(r["cues"])]
+            chosen = candidates[0] if len(candidates) == 1 else None
+            if not candidates and stem in CONTEXT:
+                chosen = predict(CONTEXT[stem], words, i)
+            if chosen and (not suffix or chosen in STEMS[stem]):
+                replacements[i] = chosen + suffix
+            elif not candidates and mode != "minimal" and word in WORDS:
+                replacements[i] = WORDS[word]
             elif unresolved is not None:
                 unresolved.add(word)
         elif mode != "minimal" and word in WORDS:

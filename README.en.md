@@ -33,6 +33,8 @@ Use `-o new.txt` for exclusive output. Plain text defaults to insertion only. Op
 
 ## Evaluation
 
-Run `python -m unittest discover -s tests -v` and `python benchmark.py`. The tiny original regression set overlaps the dictionary. Letter and word disagreements are micro-counts against a single reference. They do not measure production accuracy. For background on separating ezafe, homographs and unseen words see [GE2PE](https://aclanthology.org/2024.findings-emnlp.196/). No external corpus is bundled.
+Run `python -m unittest discover -s tests -v` and `python benchmark.py`. The tiny original regression set overlaps the dictionary. Letter and word disagreements are micro-counts against a single reference. They do not measure production accuracy. For background on separating ezafe, homographs and unseen words see [GE2PE](https://aclanthology.org/2024.findings-emnlp.196/).
+
+Run `python homograph_eval.py` for the separate target-reading test. The repository bundles [HomoRich-derived windows and their data card](datasets/README.md). Only the compact model and dictionary ship in the runtime package. There are 301 headwords with 641 readings. The additional 774 plural spellings are generated from 43 stems and are outside the target benchmark.
 
 For the local demo run `python -m http.server 8000 --bind 127.0.0.1` at the repository root and visit [/demo/](http://127.0.0.1:8000/demo/).

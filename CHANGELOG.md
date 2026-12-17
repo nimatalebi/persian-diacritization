@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Expanded the lexicon from 14 to 301 headwords and added a restricted Persian plural matcher.
+- Added a CC0-derived context corpus, offline context voting and a reproducible target-reading evaluation.
+
 ## 1.1.0
 
 - Added reading profiles, contextual pronunciation dictionaries and a speech review protocol.

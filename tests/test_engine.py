@@ -26,7 +26,8 @@ class Engine(unittest.TestCase):
         unknown = set()
         self.assertEqual(diacritize("گل بو لای، کرم", unresolved=unknown), "گل بو لای، کرم")
         self.assertEqual(unknown, {"گل", "کرم"})
-        self.assertEqual(diacritize("گِل را بو کرد"), "گِل را بو کرد")
+        # Preserve the supplied vowel even when the nearby cue suggests a flower.
+        self.assertEqual(diacritize("گِل را بو کرد"), "گِل را بو کَرْد")
         d = [ROOT / "examples/shipping.json"]
         self.assertEqual(diacritize("بارتون", "minimal", dictionaries=d), "بارتون")
         self.assertEqual(diacritize("بارتون", "minimal", dictionaries=d, context="shipping"), "بارِتُون")
