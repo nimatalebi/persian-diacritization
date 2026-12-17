@@ -10,7 +10,27 @@ A Persian vocalization skill for AI coding assistants. It guides a language mode
 | در خانه را ببند | دَرِ خانِه را بِبَنْد |
 | در خانه بمان | دَر خانِه بِمان |
 
-## نصب در پروژه
+## نصب از مارکت‌پلیس
+
+فقط یکی از روش‌های زیر را انتخاب کنید. دو دستور مربوط به ابزار خود را به‌ترتیب در ترمینال اجرا کنید. نام مارکت‌پلیس `nimatalebi-skills` است.
+
+### نصب با دستور `codex plugin`
+
+```sh
+codex plugin marketplace add https://github.com/nimatalebi/persian-diacritization.git
+codex plugin add persian-diacritization@nimatalebi-skills
+```
+
+### نصب با Claude Code
+
+```sh
+claude plugin marketplace add https://github.com/nimatalebi/persian-diacritization.git
+claude plugin install persian-diacritization@nimatalebi-skills
+```
+
+پس از نصب، در یک گفت‌وگوی تازه بنویسید «این جمله را برای گویندگی اعراب‌گذاری کن» و در سطر بعدی «بارتون رو تحویل گرفتید؟» را وارد کنید. اگر مارکت‌پلیس را قبلا اضافه کرده‌اید، فقط دستور دوم را اجرا کنید.
+
+## نصب دستی در پروژه
 
 از ریشه این مخزن، پوشه [persian-diacritization](skills/persian-diacritization/) را همراه زیرپوشه‌ها در مسیر ابزار خود کپی کنید. اگر نسخه قبلی دارید، ابتدا تغییرات محلی را بررسی کنید.
 

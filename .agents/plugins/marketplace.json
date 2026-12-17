@@ -1,0 +1,20 @@
+{
+  "interface": {
+    "displayName": "Nima Talebi Skills"
+  },
+  "name": "nimatalebi-skills",
+  "plugins": [
+    {
+      "name": "persian-diacritization",
+      "source": {
+        "path": "./plugins/persian-diacritization",
+        "source": "local"
+      },
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

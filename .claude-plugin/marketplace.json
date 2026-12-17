@@ -1,0 +1,16 @@
+{
+  "plugins": [
+    {
+      "name": "persian-diacritization",
+      "source": "./plugins/persian-diacritization",
+      "description": "Add Persian diacritics to formal and conversational text while preserving spelling and formatting."
+    }
+  ],
+  "name": "nimatalebi-skills",
+  "owner": {
+    "name": "nimatalebi"
+  },
+  "metadata": {
+    "description": "Persian pronunciation and text preparation skills."
+  }
+}
