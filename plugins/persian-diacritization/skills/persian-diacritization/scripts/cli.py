@@ -2,13 +2,14 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from . import MODES, diacritize
+from . import MODES, diacritize, readings
 from .formats import transform
 
 
 def main():
     parser = argparse.ArgumentParser(description="Offline Persian pronunciation hints")
-    parser.add_argument("input", type=Path)
+    parser.add_argument("input", type=Path, nargs="?")
+    parser.add_argument("--lookup", metavar="WORD", help="List possible readings without selecting one")
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--mode", choices=MODES, default="auto")
     parser.add_argument("--context")
@@ -16,6 +17,13 @@ def main():
     parser.add_argument("--normalize-numbers", action="store_true")
     parser.add_argument("--report", action="store_true")
     args = parser.parse_args()
+    if args.lookup is not None:
+        if args.input or args.output:
+            parser.error("--lookup takes a word only")
+        print(json.dumps(readings(args.lookup), ensure_ascii=False))
+        return
+    if not args.input:
+        parser.error("Provide an input file or --lookup WORD")
     unresolved = set()
 
     def convert(text):
@@ -36,7 +44,8 @@ def main():
         else:
             sys.stdout.buffer.write(result)
         if args.report:
-            print(json.dumps({"unresolved": sorted(unresolved)}), file=sys.stderr)
+            print(json.dumps({"unresolved": sorted(unresolved),
+                              "readings": {w: readings(w) for w in sorted(unresolved)}}), file=sys.stderr)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 

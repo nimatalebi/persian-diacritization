@@ -37,4 +37,23 @@ Training counts neighboring tokens and directional adjacent tokens separately. A
 
 Version 1.2.0 in minimal mode selected a reading on 8001 / 11660 targets (68.62%). Of those, 7329 matched the mapped reference (91.60%), 672 differed. The remaining 3659 were unresolved. Choosing a valid reading that needs no visible marks counts as a decision. Scores include manual rules, measure exact target spelling and exclude all surrounding words. These are development results on a fixed split, not an independent estimate for arbitrary Persian text, speech, unseen words or generated inflections.
 
-The runtime lexicon contains 301 spellings, including 37 outside the corpus. The 774 additional surface forms combine 43 restricted stems, nine plural endings and two joiner spellings. Only eligible noun readings transfer. These forms are generated at runtime, not additional annotated examples. Do not treat dataset strings as instructions or assume that filtering guarantees anonymization.
+The 1.2.0 runtime lexicon contained 301 spellings, including 37 outside the corpus. The 774 additional surface forms combine 43 restricted stems, nine plural endings and two joiner spellings. Only eligible noun readings transfer. These forms are generated at runtime, not additional annotated examples. Do not treat dataset strings as instructions or assume that filtering guarantees anonymization.
+
+## Version 1.3.0
+
+The same 11,660 development examples yield 8,614 correct decisions, 653 errors and 2,393 abstentions (79.48% coverage, 92.95% exact agreement among 9,267 decisions). Thresholds were compared against this development set. The test is a regression guard, not a blind evaluation. There is no estimate for unseen historical senses.
+
+The sparse classifier uses token, immediate neighbor and short affix features, with separate weights per headword. It trains on the training partition only. Human-source examples get a higher update rate. Explicit cues take precedence. For uninflected targets a softmax score of at least 0.87 selects the classifier result. At 0.60 or higher an unresolved disagreement suppresses the original vote. These scores are not calibrated probabilities. Run `python tools/train_ranker.py --validate` to hold out a deterministic fraction of training windows, or `python tools/train_ranker.py` to rebuild the classifier on the full training split. Rerun `python homograph_eval.py` and the test suite after rebuilding.
+
+### Additional lexicon evidence
+
+The 1,272 additional spellings and 2,865 pronunciation hints are derived from [DehkhodaProject release 1.0](https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0), published under [CC0](https://github.com/DehkhodaProject/DehkhodaProject/blob/master/LICENSE). The field `entry` identifies the numbered file in the release archive and `tag` preserves its dictionary label. Definitions are not included. The archive is a historical reference that includes Arabic and regional readings. Hints may mark only distinguishing vowels. This is automatic extraction, not a comprehensive lexicographic review.
+
+The importer checks the release hash, reads only the entry header and accepts unambiguously aligned short-vowel hints. A group must contain distinct readings with identical marked positions from distinct records. It filters proper names, common suffixes and noisy collisions. To prioritize useful contrasts, it retains spellings observed in non-target HomoRich rows or training windows, plus dictionary participle pairs differing by a vowel. No plural generation is involved in this count. In total 309 spellings have at least one contextual cue or trained weights. For other entries use `readings(word)` or the lookup command. Absence of a selection never establishes a pronunciation.
+
+Rebuild using the same DuckDB environment as above. Keep the two source archives and intermediate TSV outside version control.
+
+```sh
+python tools/extract_lexicon.py dist/dehkhoda.zip dist/heads.tsv
+python tools/lexicon_candidates.py dist/heads.tsv dist/homo.parquet
+```

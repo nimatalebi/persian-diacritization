@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Added 1,272 dictionary headwords with numbered evidence, direct lookup and alternatives in ambiguity reports.
+- Combined the context voter with a sparse classifier and added a coverage and accuracy regression test.
+
 ## 1.2.0
 
 - Expanded the lexicon from 14 to 301 headwords and added a restricted Persian plural matcher.

@@ -6,6 +6,7 @@ from .check import check
 from .numbers_fa import expand
 from .context import predict, MARKS
 from .inflections import STEMS, variants
+from .ranker import confidence
 
 MODES = "auto minimal standard full formal colloquial tts narration advertising poetry educational children audiobook dialogue".split()
 TOKEN = re.compile(r"[\w\u064b-\u065f\u200c]+")
@@ -27,6 +28,14 @@ WORDS, PHRASES = load("words"), load("phrases")
 HOMOGRAPHS = {item["word"]: item["readings"] for item in load("homographs")}
 CONTEXT = load("context") if Path(__file__).with_name("context.json").exists() else {}
 PLURALS = dict(variants())
+RANKER = load("ranker")
+
+
+def readings(word):
+    """Return possible spellings without guessing a sense or changing source data."""
+    stem, suffix = PLURALS.get(word, (word, ""))
+    return tuple(r["form"] + suffix for r in HOMOGRAPHS.get(stem, ())
+                 if not suffix or r["form"] in STEMS[stem])
 
 
 def preferences(paths, context):
@@ -79,6 +88,13 @@ def segment(text, mode, custom, unresolved):
             chosen = candidates[0] if len(candidates) == 1 else None
             if not candidates and stem in CONTEXT:
                 chosen = predict(CONTEXT[stem], words, i)
+                if stem in RANKER and not suffix:
+                    label, score = confidence(RANKER[stem], words, i)
+                    ranked = CONTEXT[stem]["forms"][label]
+                    if score >= 0.87:
+                        chosen = ranked
+                    elif score >= 0.60 and chosen != ranked:
+                        chosen = None
             if chosen and (not suffix or chosen in STEMS[stem]):
                 replacements[i] = chosen + suffix
             elif not candidates and mode != "minimal" and word in WORDS:

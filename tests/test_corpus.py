@@ -3,12 +3,46 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from homograph_eval import mapping, read_rows, train
-from scripts import HOMOGRAPHS, CONTEXT, PLURALS, check, diacritize
+from homograph_eval import evaluate, mapping, read_rows, train
+from scripts import HOMOGRAPHS, CONTEXT, PLURALS, RANKER, check, diacritize, readings
 from scripts.inflections import STEMS
 
 
 class Corpus(unittest.TestCase):
+    def test_quality_floor(self):
+        size, counts = evaluate()
+        attempted = counts["correct"] + counts["incorrect"]
+        self.assertEqual((size, counts["total"]), (264, 11660))
+        self.assertGreater(attempted, 8001)
+        self.assertGreaterEqual(counts["correct"] * 8001, 7329 * attempted)
+        self.assertLessEqual(counts["incorrect"], 672)
+
+    def test_lexical_entries(self):
+        ids = set()
+        heads = 0
+        for word, options in HOMOGRAPHS.items():
+            if "entry" not in options[0]:
+                continue
+            heads += 1
+            self.assertNotIn(word, PLURALS)
+            self.assertNotIn(word, RANKER)
+            for item in options:
+                self.assertNotIn(item["entry"], ids)
+                ids.add(item["entry"])
+            self.assertEqual(set(readings(word)), {r["form"] for r in options})
+        self.assertGreaterEqual(heads, 1000)
+        self.assertEqual(set(RANKER), set(CONTEXT))
+        self.assertFalse(readings("abc"))
+
+    def test_new_contexts(self):
+        for text, expected in [
+            ("بلیط سفر", "سَفر"), ("تورات سفر", "سِفر"),
+            ("گوسفندان چرا", "چَرا"), ("پرسید چرا", "چِرا"),
+            ("شنونده مخاطب", "مُخاطَب"), ("گوینده مخاطب", "مُخاطِب"),
+            ("چمدان تورات سفر", "سفر"),
+        ]:
+            self.assertEqual(diacritize(text, "minimal").split()[-1], expected)
+
     def test_partitions(self):
         forms = mapping()
         seen = set()

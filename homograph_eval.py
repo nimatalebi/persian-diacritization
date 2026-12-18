@@ -78,8 +78,13 @@ def evaluate():
             totals["correct"] += 1
         else:
             totals["incorrect"] += 1
+    return len(seen), totals
+
+
+def report():
+    size, totals = evaluate()
     attempted = totals["correct"] + totals["incorrect"]
-    print(len(seen), "words", dict(totals))
+    print(size, "words", dict(totals))
     print("coverage %.2f%%, exact among attempted %.2f%%" % (
         100 * attempted / totals["total"], 100 * totals["correct"] / max(1, attempted)))
 
@@ -89,4 +94,4 @@ if __name__ == "__main__":
         (SCRIPTS / "context.json").write_text(json.dumps(train(), ensure_ascii=False,
             separators=(",", ":")) + "\n", encoding="utf8")
     else:
-        evaluate()
+        report()
